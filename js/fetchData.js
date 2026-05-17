@@ -99,3 +99,21 @@ const fetchSuperheroData = async (
     throw new Error(`Failed to load superhero data: ${error.message}`);
   }
 };
+
+const getNormalizedHeroes = () => [...normalizedHeroes];
+
+const isDataReady = () => isDataLoaded;
+
+const getHeroById = (id) => {
+  const numericId = typeof id === "string" ? parseInt(id, 10) : id;
+  return normalizedHeroes.find((hero) => hero.id === numericId) || null;
+};
+
+export {
+  fetchSuperheroData,
+  getNormalizedHeroes,
+  isDataReady,
+  getHeroById,
+  normalizeHero,
+  extractNumericValue,
+};
