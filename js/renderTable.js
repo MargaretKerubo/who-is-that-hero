@@ -81,3 +81,36 @@ function createTableBody(heroes) {
 
   return tbody;
 }
+
+function createIconCell(src) {
+  const td = document.createElement("td");
+
+  if (src) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Hero icon";
+    img.loading = "lazy";
+    img.classList.add("hero-icon");
+    td.appendChild(img);
+  }
+
+  return td;
+}
+
+function createTextCell(text) {
+  const td = document.createElement("td");
+  td.textContent = text || "—";
+  return td;
+}
+
+function createStatCell(value) {
+  const td = document.createElement("td");
+  td.textContent = value ?? "—";
+  return td;
+}
+
+function createNumberCell(value, unit) {
+  const td = document.createElement("td");
+  td.textContent = value ? `${value} ${unit}` : "—";
+  return td;
+}
