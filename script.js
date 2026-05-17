@@ -62,3 +62,21 @@ const setupEventListeners = () => {
     });
   }
 };
+
+const filterAndRender = () => {
+  if (!appState.searchTerm) {
+    appState.filteredHeroes = [...appState.heroes];
+  } else {
+    appState.filteredHeroes = appState.heroes.filter((hero) =>
+      hero.name.toLowerCase().includes(appState.searchTerm),
+    );
+  }
+  appState.currentPage = 1;
+  renderTable(appState);
+};
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
