@@ -78,3 +78,42 @@ const normalizeHero = (hero) => {
     },
   };
 };
+
+const fetchSuperheroData = async (
+  url = "https://rawcdn.githack.com/akabab/superhero-api/0.2.0/api/all.json",
+) => {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    const rawData = await response.json();
+    if (!Array.isArray(rawData))
+      throw new Error("Invalid data format: expected an array");
+    normalizedHeroes = rawData
+      .map(normalizeHero)
+      .filter((hero) => hero !== null);
+    isDataLoaded = true;
+    return normalizedHeroes;
+  } catch (error) {
+    isDataLoaded = false;
+    normalizedHeroes = [];
+    throw new Error(`Failed to load superhero data: ${error.message}`);
+  }
+};
+
+const getNormalizedHeroes = () => [...normalizedHeroes];
+
+const isDataReady = () => isDataLoaded;
+
+const getHeroById = (id) => {
+  const numericId = typeof id === "string" ? parseInt(id, 10) : id;
+  return normalizedHeroes.find((hero) => hero.id === numericId) || null;
+};
+
+export {
+  fetchSuperheroData,
+  getNormalizedHeroes,
+  isDataReady,
+  getHeroById,
+  normalizeHero,
+  extractNumericValue,
+};
