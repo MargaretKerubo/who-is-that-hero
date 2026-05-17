@@ -40,3 +40,25 @@ const displayError = (message) => {
     `;
   }
 };
+
+const setupEventListeners = () => {
+  const searchInput = document.getElementById("search-input");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      appState.searchTerm = e.target.value.toLowerCase();
+      appState.currentPage = 1;
+      filterAndRender();
+    });
+  }
+  const pageSizeSelect = document.getElementById("page-size");
+  if (pageSizeSelect) {
+    pageSizeSelect.addEventListener("change", (e) => {
+      appState.pageSize =
+        e.target.value === "all"
+          ? appState.filteredHeroes.length
+          : parseInt(e.target.value, 10);
+      appState.currentPage = 1;
+      renderTable(appState);
+    });
+  }
+};
