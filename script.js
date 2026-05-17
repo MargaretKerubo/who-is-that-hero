@@ -3,6 +3,7 @@ import {
   getNormalizedHeroes,
   isDataReady,
 } from "./js/fetchData.js";
+import { filterHeroesByName } from "./js/search.js";
 import { renderTable } from "./js/renderTable.js";
 
 const appState = {
@@ -45,11 +46,16 @@ const setupEventListeners = () => {
   const searchInput = document.getElementById("search-input");
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
-      appState.searchTerm = e.target.value.toLowerCase();
+      appState.searchTerm = e.target.value;
       appState.currentPage = 1;
-      filterAndRender();
+      appState.filteredHeroes = filterHeroesByName(
+        appState.heroes,
+        appState.searchTerm,
+      );
+      renderTable(appState);
     });
   }
+
   const pageSizeSelect = document.getElementById("page-size");
   if (pageSizeSelect) {
     pageSizeSelect.addEventListener("change", (e) => {
@@ -61,18 +67,6 @@ const setupEventListeners = () => {
       renderTable(appState);
     });
   }
-};
-
-const filterAndRender = () => {
-  if (!appState.searchTerm) {
-    appState.filteredHeroes = [...appState.heroes];
-  } else {
-    appState.filteredHeroes = appState.heroes.filter((hero) =>
-      hero.name.toLowerCase().includes(appState.searchTerm),
-    );
-  }
-  appState.currentPage = 1;
-  renderTable(appState);
 };
 
 if (document.readyState === "loading") {
