@@ -103,6 +103,15 @@ function createStatCell(value) {
 
 function createNumberCell(value, unit) {
   const td = document.createElement("td");
-  td.textContent = value ? `${value} ${unit}` : "—";
+    const isMissing =
+    value == null ||
+    value === "" ||
+    value === "—" ||
+    Number.isNaN(value);
+     if (isMissing) {
+    td.textContent = "—";
+    return td;
+  }
+  td.textContent = `${value} ${unit}`;
   return td;
 }
