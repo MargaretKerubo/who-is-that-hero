@@ -1,8 +1,9 @@
+import { getNestedValue } from "./fetchData.js";
 export const sortHeroes = (heroes, key, direction = "asc") => {
   if (!key || !heroes.length) return [...heroes];
   return [...heroes].sort((a, b) => {
-    let valA = resolvePath(a, key);
-    let valB = resolvePath(b, key);
+   let valA = getNestedValue(a, key);
+let valB = getNestedValue(b, key);
     if (valA == null && valB == null) return 0;
     if (valA == null) return 1;
     if (valB == null) return -1;
@@ -19,5 +20,4 @@ export const sortHeroes = (heroes, key, direction = "asc") => {
   });
 };
 
-const resolvePath = (obj, path) =>
-  path.split(".").reduce((acc, part) => acc?.[part] ?? null, obj);
+
